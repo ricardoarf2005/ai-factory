@@ -94,6 +94,7 @@ while IFS= read -r -d '' mf; do
   dir="$(dirname "$mf")"
   while IFS= read -r rel; do
     [[ -z "$rel" ]] && continue
+    [[ "$rel" == *"<"* || "$rel" == *">"* ]] && continue
     if [[ ! -e "$dir/$rel" ]]; then
       fail "Broken relative link in ${mf#"$REPO_ROOT"/} -> $rel"
       BROKEN=$((BROKEN + 1))

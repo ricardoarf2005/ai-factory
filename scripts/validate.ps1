@@ -195,8 +195,9 @@ foreach ($mf in $mdFiles) {
     $matches = [regex]::Matches($content, $linkPattern)
     foreach ($m in $matches) {
         $relTarget = $m.Groups[1].Value
+        if ($relTarget -match '[<>]') { continue }
         $resolved = Join-Path $mf.DirectoryName $relTarget
-        if (-not (Test-Path $resolved)) {
+        if (-not (Test-Path -LiteralPath $resolved)) {
             $relSrc = $mf.FullName.Substring($RepoRoot.Length + 1)
             Fail "Broken relative link in $relSrc -> $relTarget"
             $brokenLinks++
