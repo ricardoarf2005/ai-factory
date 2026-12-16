@@ -40,3 +40,12 @@
   <exact copy-pasteable rollback command(s)>
   ```
 - **Rollback Verification Check:** `<health check command to confirm rollback succeeded>`
+
+## Token Usage Summary
+
+> Mirrored from `run-state.md` (Evidence-First: labeled `exact`, `estimated (~chars/4)`, or `N/A`).
+
+- **Total Run Tokens:** `<total>` (`<input>` in / `<output>` out — `<exact | estimated (~chars/4) | N/A>`)
+- **Breakdown by Tier:** `light`: `<0>` | `standard`: `<0>` | `strong`: `<0>` | `max`: `<0>`
+- **Remediation Cycles Used:** `<0 / 5>`
+

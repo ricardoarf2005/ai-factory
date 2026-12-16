@@ -22,11 +22,21 @@
 | Gate 1 (Plan Sign-Off) | `<yes | no>` | `<PENDING | APPROVED | SKIPPED>` | `—` | `—` |
 | Gate 2 (PR Merge & Prod Deploy) | `yes` | `<PENDING | APPROVED>` | `—` | `—` |
 
-## Model Routing Log
+## Model Routing & Token Usage Log
 
-| Stage / Task | Role | Cycle | Abstract Tier | Harness Model | Rationale |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Triage | `orchestrator` | 0 | `max` | `inherit` | Active session orchestrator |
+| Stage / Task | Role | Cycle | Abstract Tier | Harness Model | Input Tokens | Output Tokens | Total Tokens | Precision | Rationale |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
+| Triage | `orchestrator` | 0 | `max` | `inherit` | `—` | `—` | `—` | `N/A` | Active session orchestrator |
+
+## Run Token Summary
+
+| Abstract Tier | Tasks Run | Input Tokens | Output Tokens | Total Tokens | Precision |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| `light` | `0` | `0` | `0` | `0` | `—` |
+| `standard` | `0` | `0` | `0` | `0` | `—` |
+| `strong` | `0` | `0` | `0` | `0` | `—` |
+| `max` | `0` | `0` | `0` | `0` | `—` |
+| **Grand Total** | **`0`** | **`0`** | **`0`** | **`0`** | `<exact \| estimated (~chars/4) \| mixed>` |
 
 ## Stage Progress Checklist
 

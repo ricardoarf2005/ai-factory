@@ -27,8 +27,9 @@ ai-factory/
 │   ├── antigravity/              # Native Antigravity plugin (plugin.json, rules, factory SKILL.md)
 │   └── claude-code/              # Native Claude Code /factory command + 8 thin agent wrappers
 └── scripts/
-    ├── install.ps1 / install.sh  # One-time global registration + --check doctor mode
-    └── validate.ps1 / .sh        # Layer 1 structural, frontmatter, parity & link validator
+    ├── install.ps1 / install.sh        # One-time global registration + --check doctor mode
+    ├── validate.ps1 / validate.sh      # Layer 1 structural, frontmatter, parity & link validator
+    └── count-tokens.ps1 / .sh          # Auditable per-task token counter (exact or ~chars/4)
 ```
 
 ---

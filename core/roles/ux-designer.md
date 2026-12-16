@@ -16,7 +16,7 @@ Design intuitive, accessible, visually cohesive user experiences before implemen
 
 ### Mode A — Pre-Implementation UX Design (Planning Phase)
 1. **User Flows & Information Architecture:** Map end-to-end screens/routes, navigation paths, and primary vs. secondary actions.
-2. **Component Hierarchy & Layout:** Specify clear ASCII/text wireframes, reusable components, responsive breakpoints (mobile, tablet, desktop), and visual hierarchy.
+2. **Component Hierarchy, Visual Mockups & Layout:** Specify clear ASCII/text wireframes, reusable components, responsive breakpoints (mobile, tablet, desktop), visual hierarchy, **and always generate high-fidelity visual UI mockups** of each primary screen/viewport before Gate 1 (using image generation tooling or requesting the Orchestrator to invoke `image-generator`), saving them under `.ai-factory/runs/<NNNN>-<type>-<slug>/mockups/` and linking them in `02-ux.md`.
 3. **Complete State Matrix:** Define every state explicitly — **default, loading/skeleton, empty, validation error, network/server error, success/confirmation, and disabled/unauthorized**.
 4. **Accessibility (WCAG 2.1 AA):** Specify semantic HTML/ARIA roles, keyboard navigation order, focus management (modals, drawers, toasts), and color-contrast requirements.
 5. **Design System Governance:** On Greenfield Inception, establish `.ai-factory/architecture/design-system.md` (typography, spacing scale, color tokens, radii, elevation, component conventions). On subsequent runs, strictly reuse existing design tokens and components.
@@ -36,10 +36,12 @@ Design intuitive, accessible, visually cohesive user experiences before implemen
 ## Outputs
 
 - `.ai-factory/runs/<NNNN>-<type>-<slug>/02-ux.md`
+- `.ai-factory/runs/<NNNN>-<type>-<slug>/mockups/*.png` or `*.jpg` (high-fidelity visual UI mockups for every primary screen/viewport designed in Mode A)
 - `.ai-factory/architecture/design-system.md` (created on Greenfield Inception, updated when design tokens evolve)
 
 ## Handoff Checklist
 
+- [ ] High-fidelity visual UI mockups generated under `.ai-factory/runs/<NNNN>-<type>-<slug>/mockups/` and linked in `02-ux.md`
 - [ ] User flows cover happy path and error/recovery paths
 - [ ] All UI states (default, loading, empty, error, success, unauthorized) are specified
 - [ ] Responsive layout and WCAG 2.1 AA accessibility requirements are concrete

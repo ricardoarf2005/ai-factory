@@ -61,6 +61,8 @@ $ExpectedFiles.Add('scripts\install.ps1')
 $ExpectedFiles.Add('scripts\install.sh')
 $ExpectedFiles.Add('scripts\validate.ps1')
 $ExpectedFiles.Add('scripts\validate.sh')
+$ExpectedFiles.Add('scripts\count-tokens.ps1')
+$ExpectedFiles.Add('scripts\count-tokens.sh')
 
 $missingFiles = 0
 foreach ($rel in $ExpectedFiles) {

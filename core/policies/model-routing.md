@@ -73,8 +73,27 @@ When any quality gate (QA, Code Review, Security, or UX Review) rejects work and
 
 ## 6. Auditability Requirement
 
-Every run MUST log its Model Routing Plan and any Cycle Escalations in `.ai-factory/runs/<id>/run-state.md` under `## Model Routing Log` with:
+Every run MUST log its Model Routing Plan, Cycle Escalations, and Token Spend in `.ai-factory/runs/<id>/run-state.md` under `## Model Routing & Token Usage Log` with:
 - Stage / Task ID
-- Role
+- Role & Cycle
 - Assigned Abstract Tier & Concrete Harness Model
 - Rationale (base rule, complexity modifier, or cycle escalation trigger)
+- Input Tokens, Output Tokens, Total Tokens, and Precision (`exact` | `estimated (~chars/4)` | `N/A`)
+
+---
+
+## 7. Token Usage Accounting (Evidence-First)
+
+At the end of **every completed specialist task/stage** — and as a final rollup at the end of the run — the Orchestrator records token spend so you can audit how well the 4-tier ladder optimizes cost without compromising quality.
+
+### Anti-Hallucination Rule (Precision Labels Required)
+- **Never guess or fabricate token counts.** Every recorded number MUST carry one of three explicit precision labels:
+  1. **`exact`** — Taken directly from harness telemetry, subagent response usage footers, or session JSONL `usage` fields (e.g., Claude Code `usage.input_tokens` / `output_tokens`).
+  2. **`estimated (~chars/4)`** — Computed deterministically via `scripts/count-tokens.ps1` (Windows) or `scripts/count-tokens.sh` (POSIX) against the subagent's `transcript_full.jsonl` / `transcript.jsonl` (e.g., Antigravity `logAbsoluteUri`).
+  3. **`N/A`** — Recorded only if neither harness telemetry nor transcript logs are accessible in the environment.
+
+### Where Token Counts Are Recorded
+1. **Per-Stage / Per-Task (live):** Logged immediately after each subagent finishes in `.ai-factory/runs/<NNNN>-<type>-<slug>/run-state.md` under `## Model Routing & Token Usage Log`.
+2. **Run Rollup by Tier:** Aggregated by abstract tier (`light`, `standard`, `strong`, `max`) + grand total in `run-state.md` (`## Run Token Summary`) AND mirrored in `.ai-factory/runs/<NNNN>-<type>-<slug>/08-release.md` (`## Token Usage Summary`).
+3. **Cross-Ticket Ledger:** Final run total (e.g., `42,150 (exact)` or `~48,200 (est)`) recorded in `.ai-factory/ledger.md` under the `Tokens` column.
+

@@ -67,3 +67,13 @@ When calling `invoke_subagent`:
 ## 5. Human-in-the-Loop Gates
 
 - At **Gate 1 (Plan Sign-Off)** and **Gate 2 (PR Merge & Prod Deploy Sign-Off)** — and if the **Cycle 5 Circuit Breaker** triggers — present a crisp summary with clickable links to the generated `.ai-factory/runs/<NNNN>-<type>-<slug>/` artifacts and pause for explicit user confirmation before proceeding.
+
+## 6. Token Usage Accounting
+
+After each subagent completes, pass its returned `logAbsoluteUri` to the token counter helper in `ai-factory` to compute deterministic token usage (never guess counts):
+
+- **Windows:** `powershell -ExecutionPolicy Bypass -File "<AI_FACTORY_ROOT>/scripts/count-tokens.ps1" -Path "<logAbsoluteUri>"`
+- **macOS / Linux:** `"<AI_FACTORY_ROOT>/scripts/count-tokens.sh" "<logAbsoluteUri>"`
+
+Record the returned `input_tokens`, `output_tokens`, `total_tokens`, and `precision` in `.ai-factory/runs/<id>/run-state.md`, mirror the final tier rollup in `08-release.md`, and log the run total in `.ai-factory/ledger.md`.
+

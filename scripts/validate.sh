@@ -49,6 +49,8 @@ check_file "scripts/install.ps1"
 check_file "scripts/install.sh"
 check_file "scripts/validate.ps1"
 check_file "scripts/validate.sh"
+check_file "scripts/count-tokens.ps1"
+check_file "scripts/count-tokens.sh"
 [[ "$MISSING" -eq 0 ]] && pass "All required canonical, adapter, and script files exist"
 
 # 2. Role mandatory headings
